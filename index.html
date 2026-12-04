@@ -23,18 +23,48 @@
     position: relative;
   }
 
+  /* Фоновая сетка */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     background-image: 
-      linear-gradient(rgba(180,160,90,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(180,160,90,0.04) 1px, transparent 1px);
-    background-size: 50px 50px;
+      linear-gradient(rgba(180,160,90,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180,160,90,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
     pointer-events: none;
     z-index: 0;
   }
 
+  /* Фоновая статистика (прикольный водяной знак) */
+  .bg-stats {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    color: rgba(200, 169, 74, 0.07); /* Едва заметный золотистый оттенок */
+    font-size: 1.2rem;
+    line-height: 2;
+    text-transform: uppercase;
+  }
+  
+  .bg-stats span {
+    position: absolute;
+    white-space: nowrap;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  /* Позиционируем цифры по краям */
+  .stat-1 { top: 10%; left: 5%; transform: rotate(-5deg); }
+  .stat-2 { top: 15%; right: 8%; transform: rotate(3deg); }
+  .stat-3 { bottom: 15%; left: 10%; transform: rotate(2deg); }
+  .stat-4 { bottom: 10%; right: 5%; transform: rotate(-4deg); }
+  .stat-5 { top: 45%; left: 2%; transform: rotate(-90deg); font-size: 0.9rem; }
+  .stat-6 { top: 40%; right: 3%; transform: rotate(90deg); font-size: 0.9rem; }
+  
   .card {
     position: relative;
     z-index: 2;
@@ -50,10 +80,9 @@
       0 25px 60px rgba(0,0,0,0.8),
       inset 0 0 80px rgba(0,0,0,0.5);
     animation: fadeIn 1s ease;
-    overflow: hidden;
   }
 
-  /* Слегка скошенные углы для ощущения техники */
+  /* Уголки */
   .card::before,
   .card::after {
     content: "";
@@ -61,7 +90,6 @@
     width: 18px;
     height: 18px;
     border: 2px solid #c8a94a;
-    border-radius: 2px;
     box-shadow: 0 0 10px rgba(200,169,74,0.3);
   }
   .card::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
@@ -93,10 +121,9 @@
     content: "";
     position: absolute;
     top: -3px; left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) rotate(45deg);
     width: 6px; height: 6px;
     background: #c8a94a;
-    transform: translateX(-50%) rotate(45deg);
     box-shadow: 0 0 8px rgba(200,169,74,0.6);
   }
 
@@ -119,7 +146,6 @@
     padding: 6px 18px;
     margin: 6px 0 24px;
     text-transform: uppercase;
-    border-radius: 1px;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
   }
 
@@ -129,9 +155,7 @@
     color: #e0c070;
     line-height: 1;
     margin: 10px 0 4px;
-    text-shadow: 
-      0 0 25px rgba(224,192,112,0.4),
-      0 3px 0 #5a5030;
+    text-shadow: 0 0 25px rgba(224,192,112,0.4), 0 3px 0 #5a5030;
     letter-spacing: 3px;
   }
 
@@ -155,23 +179,6 @@
 
   .message strong { color: #e0c070; font-weight: 600; }
 
-  .tanks-link {
-    display: inline-block;
-    margin-top: 10px;
-    color: #c8a94a;
-    text-decoration: none;
-    font-size: 0.95em;
-    letter-spacing: 1px;
-    border-bottom: 1px dashed rgba(200,169,74,0.4);
-    padding-bottom: 2px;
-    transition: all 0.3s ease;
-  }
-  .tanks-link:hover {
-    color: #f0ead6;
-    border-bottom-color: #f0ead6;
-    text-shadow: 0 0 10px rgba(200,169,74,0.5);
-  }
-
   .signature {
     margin-top: 32px;
     font-size: 0.95em;
@@ -193,9 +200,28 @@
     transform: rotate(45deg);
     box-shadow: 0 0 6px rgba(138,122,69,0.5);
   }
+
+  /* Адаптив для мобилок, чтобы текст на фоне не мешал */
+  @media (max-width: 768px) {
+    .bg-stats { font-size: 0.9rem; opacity: 0.5; }
+    .stat-5, .stat-6 { display: none; }
+    .card { padding: 30px 20px; }
+    .name { font-size: 1.3em; }
+    .age { font-size: 3.5em; }
+  }
 </style>
 </head>
 <body>
+
+<!-- Фоновая статистика -->
+<div class="bg-stats">
+  <span class="stat-1">С 2012 ГОДА В ИГРЕ</span>
+  <span class="stat-2">82 557 БОЁВ</span>
+  <span class="stat-3">52.26% ПОБЕД</span>
+  <span class="stat-4">225 МАСТЕРОВ</span>
+  <span class="stat-5">РЕКОРД: 8 420 УРОНА</span>
+  <span class="stat-6">10 ФРАГОВ ЗА БОЙ</span>
+</div>
 
 <div class="card">
   <h1>С Днём Рождения</h1>
@@ -221,10 +247,6 @@
 
   <p class="message">
     И отдельно по твоему главному увлечению: с 2012 года ты в «Мире танков» — 82 тысячи боёв, 225 «Мастеров», рекорд 8 420 урона за бой и 10 уничтоженных машин. Пусть и дальше всё спорится на полях сражений, а в жизни будет столько же точных решений и удачных выстрелов.
-    <br><br>
-    <a class="tanks-link" href="https://tanki.su/ru/community/accounts/6640169-Venom516/" target="_blank" rel="noopener">
-      Профиль в «Мире танков»: Venom516
-    </a>
   </p>
 
   <div class="signature">— твой сын Алексей</div>
