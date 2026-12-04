@@ -10,7 +10,6 @@
   body {
     min-height: 100vh;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    /* Фиолетовый градиентный фон */
     background: 
       radial-gradient(circle at 50% 0%, #3b1d5c 0%, transparent 60%),
       linear-gradient(160deg, #1a0b2e 0%, #140824 50%, #0a0412 100%);
@@ -18,7 +17,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 40px 20px;
     overflow-x: hidden;
     position: relative;
   }
@@ -36,64 +35,95 @@
     z-index: 0;
   }
 
-  /* Контейнер для фоновой статистики */
-  .bg-stats-container {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    max-width: 1400px;
+  /* Контейнер для контента (Карточка + Статистика) */
+  .layout {
+    position: relative;
+    z-index: 10;
     display: flex;
-    justify-content: space-between;
-    padding: 0 40px;
-    pointer-events: none;
-    z-index: 1;
+    align-items: flex-start;
+    gap: 30px;
+    max-width: 1100px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Блок статистики */
+  .stats-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 300px;
+    flex-shrink: 0;
+  }
+
+  .stats-panel-header {
+    text-align: center;
+    color: #ffd700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 10px;
   }
 
   .bg-table {
-    width: 280px;
-    background: rgba(30, 15, 50, 0.8);
+    background: rgba(30, 15, 50, 0.7);
     border: 1px solid rgba(255, 215, 0, 0.2);
     border-radius: 4px;
-    padding: 20px;
-    backdrop-filter: blur(5px);
+    padding: 15px 20px;
+    backdrop-filter: blur(8px);
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     position: relative;
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.3s ease;
   }
 
-  /* Декоративные метки на таблицах */
+  .bg-table:hover {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+
   .bg-table::before {
     content: "";
     position: absolute;
-    top: 5px; left: 5px;
-    width: 10px; height: 10px;
+    top: 0; left: 0;
+    width: 15px; height: 15px;
     border-top: 2px solid #ff3c3c;
     border-left: 2px solid #ff3c3c;
   }
 
+  .bg-table::after {
+    content: "";
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 15px; height: 15px;
+    border-bottom: 2px solid #ff3c3c;
+    border-right: 2px solid #ff3c3c;
+  }
+
   .bg-table-title {
-    color: #ffd700;
-    font-size: 0.85rem;
-    letter-spacing: 3px;
+    color: #c0b0d0;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     text-align: center;
-    border-bottom: 1px solid rgba(255, 60, 60, 0.4);
-    padding-bottom: 10px;
   }
 
   .bg-row {
     display: flex;
     justify-content: space-between;
-    border-bottom: 1px dashed rgba(255, 215, 0, 0.15);
-    padding: 10px 0;
+    border-bottom: 1px dashed rgba(255, 215, 0, 0.1);
+    padding: 8px 0;
     font-family: 'Courier New', monospace;
-    font-size: 0.95rem;
-    color: #c0b0d0;
+    font-size: 0.9rem;
+    color: #a090b0;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
+
+  .bg-row:last-child { border-bottom: none; }
 
   .bg-row span:last-child {
     font-weight: bold;
@@ -104,13 +134,12 @@
   /* Карточка */
   .card {
     position: relative;
-    z-index: 10;
-    max-width: 720px;
+    max-width: 600px;
     width: 100%;
     background: linear-gradient(180deg, rgba(35, 20, 55, 0.98), rgba(20, 10, 35, 0.98));
     border: 1px solid #ffd700;
     border-radius: 6px;
-    padding: 55px 50px 45px;
+    padding: 40px;
     text-align: center;
     box-shadow: 
       0 0 0 1px rgba(255, 60, 60, 0.2),
@@ -119,7 +148,6 @@
     animation: fadeIn 1s ease;
   }
 
-  /* Уголки в красном цвете */
   .card::before,
   .card::after {
     content: "";
@@ -132,25 +160,14 @@
   .card::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
   .card::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
 
-  /* Дополнительные прицельные метки на карточке */
-  .card .crosshair {
-    position: absolute;
-    width: 12px; height: 12px;
-    border: 2px solid #ffd700;
-    border-radius: 50%;
-    opacity: 0.6;
-  }
-  .card .crosshair.top-right { top: 15px; right: 15px; }
-  .card .crosshair.bottom-left { bottom: 15px; left: 15px; }
-
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   h1 {
-    font-size: 1em;
-    letter-spacing: 8px;
+    font-size: 1rem;
+    letter-spacing: 6px;
     text-transform: uppercase;
     color: #ff3c3c;
     font-weight: 600;
@@ -159,10 +176,10 @@
   }
 
   .divider {
-    width: 120px;
+    width: 80px;
     height: 1px;
     background: linear-gradient(90deg, transparent, #ffd700, transparent);
-    margin: 16px auto 24px;
+    margin: 12px auto 20px;
     position: relative;
   }
   .divider::after {
@@ -176,7 +193,7 @@
   }
 
   .name {
-    font-size: 1.5em;
+    font-size: 1.4em;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: 1px;
@@ -189,23 +206,22 @@
     background: linear-gradient(180deg, #8a1c1c, #4a0a0a);
     border: 1px solid #ff3c3c;
     color: #ffd700;
-    font-size: 0.8em;
-    letter-spacing: 4px;
-    padding: 6px 18px;
-    margin: 6px 0 24px;
+    font-size: 0.75em;
+    letter-spacing: 3px;
+    padding: 5px 15px;
+    margin: 5px 0 20px;
     text-transform: uppercase;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
   }
 
   .age {
-    font-size: 4.5em;
+    font-size: 4em;
     font-weight: 900;
     background: linear-gradient(180deg, #ffffff 0%, #ffd700 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     line-height: 1;
     margin: 10px 0 4px;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
     animation: pulse-glow 2.5s infinite alternate;
   }
@@ -216,38 +232,38 @@
   }
 
   .date {
-    font-size: 0.95em;
-    letter-spacing: 5px;
+    font-size: 0.85em;
+    letter-spacing: 4px;
     color: #b8a0d0;
     text-transform: uppercase;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
   }
 
   .message {
     font-size: 1.05em;
-    line-height: 1.8;
-    margin: 18px 0;
+    line-height: 1.7;
+    margin: 15px 0;
     color: #d0c8e0;
     text-align: left;
-    padding-left: 16px;
+    padding-left: 15px;
     border-left: 3px solid #ff3c3c;
   }
 
   .message strong { color: #ffd700; font-weight: 600; }
 
   .signature {
-    margin-top: 35px;
-    font-size: 0.95em;
+    margin-top: 30px;
+    font-size: 0.9em;
     letter-spacing: 2px;
     color: #ffd700;
     text-transform: uppercase;
   }
 
   .stamp {
-    margin-top: 24px;
+    margin-top: 20px;
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
   }
   .stamp span {
     display: inline-block;
@@ -257,119 +273,142 @@
     box-shadow: 0 0 6px rgba(255, 60, 60, 0.5);
   }
 
-  /* Летящие искры */
+  /* Искры */
   .spark {
     position: fixed;
-    width: 3px;
-    height: 3px;
     background: #ffd700;
     border-radius: 50%;
-    box-shadow: 0 0 8px #ffd700, 0 0 15px #ff3c3c;
+    box-shadow: 0 0 10px #ffd700, 0 0 20px #ff3c3c;
     pointer-events: none;
     z-index: 5;
-    animation: fall linear infinite;
+    animation: fall linear forwards;
   }
 
   @keyframes fall {
-    to { transform: translateY(105vh) translateX(50px); opacity: 0; }
+    0% { transform: translateY(-10vh) translateX(0); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(110vh) translateX(30px); opacity: 0; }
   }
 
   /* Адаптив */
-  @media (max-width: 1150px) {
-    .bg-stats-container { display: none; }
+  @media (max-width: 1000px) {
+    .layout { flex-direction: column; align-items: center; }
+    .stats-panel { width: 100%; max-width: 600px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .bg-table { flex: 1; min-width: 250px; transform: none; }
+    .bg-table:hover { transform: translateY(-5px); }
+  }
+
+  @media (max-width: 600px) {
+    .stats-panel { flex-direction: column; }
+    .card { padding: 30px 20px; }
+    .name { font-size: 1.2em; }
+    .age { font-size: 3.5em; }
   }
 </style>
 </head>
 <body>
 
-<!-- Фоновая статистика -->
-<div class="bg-stats-container">
-  <div class="bg-table">
-    <div class="bg-table-title">Общая статистика</div>
-    <div class="bg-row"><span>Дата рег.</span><span>10.05.2012</span></div>
-    <div class="bg-row"><span>Боёв</span><span>82 557</span></div>
-    <div class="bg-row"><span>Побед</span><span>52,26%</span></div>
-    <div class="bg-row"><span>Рейтинг</span><span>7 354</span></div>
-    <div class="bg-row"><span>Выживаемость</span><span>30,88%</span></div>
+<div class="layout">
+  <!-- Панель со статистикой -->
+  <div class="stats-panel">
+    <div class="stats-panel-header">Боевой путь: Venom516</div>
+    
+    <div class="bg-table">
+      <div class="bg-table-title">Общая статистика</div>
+      <div class="bg-row"><span>Дата рег.</span><span>10.05.2012</span></div>
+      <div class="bg-row"><span>Боёв</span><span>82 557</span></div>
+      <div class="bg-row"><span>Побед</span><span>52,26%</span></div>
+      <div class="bg-row"><span>Рейтинг</span><span>7 354</span></div>
+      <div class="bg-row"><span>Выживаемость</span><span>30,88%</span></div>
+    </div>
+
+    <div class="bg-table">
+      <div class="bg-table-title">Рекорды</div>
+      <div class="bg-row"><span>Мастеров</span><span>225</span></div>
+      <div class="bg-row"><span>Урон</span><span>8 420</span></div>
+      <div class="bg-row"><span>Фрагов</span><span>10</span></div>
+      <div class="bg-row"><span>Опыт</span><span>2 877</span></div>
+      <div class="bg-row"><span>Танков</span><span>521</span></div>
+    </div>
   </div>
 
-  <div class="bg-table">
-    <div class="bg-table-title">Рекорды</div>
-    <div class="bg-row"><span>Мастеров</span><span>225</span></div>
-    <div class="bg-row"><span>Урон</span><span>8 420</span></div>
-    <div class="bg-row"><span>Фрагов</span><span>10</span></div>
-    <div class="bg-row"><span>Опыт</span><span>2 877</span></div>
-    <div class="bg-row"><span>Танков</span><span>521</span></div>
-  </div>
-</div>
+  <!-- Поздравительная карточка -->
+  <div class="card">
+    <h1>С Днём Рождения</h1>
+    <div class="divider"></div>
 
-<div class="card">
-  <!-- Прицельные метки по углам -->
-  <div class="crosshair top-right"></div>
-  <div class="crosshair bottom-left"></div>
+    <div class="name">Корешков Денис Алексеевич</div>
+    <div class="badge">6 декабря</div>
 
-  <h1>С Днём Рождения</h1>
-  <div class="divider"></div>
+    <div class="age">49</div>
+    <div class="date">лет</div>
 
-  <div class="name">Корешков Денис Алексеевич</div>
-  <div class="badge">6 декабря</div>
+    <p class="message">
+      <strong>Отец</strong>, поздравляю тебя с днём рождения. Спасибо за советы и за всё, чему ты меня научил. Ценю это.
+    </p>
 
-  <div class="age">49</div>
-  <div class="date">лет</div>
+    <p class="message">
+      Раньше, пока я учился в школе, у нас бывало по-разному. Но сейчас, когда всё это позади, я вижу: стало спокойнее, и это здорово. Время всё расставило по местам.
+    </p>
 
-  <p class="message">
-    <strong>Отец</strong>, поздравляю тебя с днём рождения. Спасибо за советы и за всё, чему ты меня научил. Ценю это.
-  </p>
+    <p class="message">
+      Желаю тебе богатырского здоровья, душевного равновесия и отличного настроения каждый день. Пусть дома всегда будет уют, тепло и порядок, а на работе — заслуженное уважение и стабильность. Пусть рядом будут верные люди, а неприятности обходят стороной.
+    </p>
 
-  <p class="message">
-    Раньше, пока я учился в школе, у нас бывало по-разному. Но сейчас, когда всё это позади, я вижу: стало спокойнее, и это здорово. Время всё расставило по местам.
-  </p>
+    <p class="message">
+      А по поводу твоего увлечения: с 2012 года ты в «Мире танков» — 82 тысячи боёв, 225 «Мастеров» и рекордные 8 420 урона за бой. Это солидный стаж! Желаю, чтобы и в игре, и в жизни всё складывалось удачно. Побольше тебе точных выстрелов и меньше рикошетов в повседневных делах!
+    </p>
 
-  <p class="message">
-    Желаю тебе богатырского здоровья, душевного равновесия и отличного настроения каждый день. Пусть дома всегда будет уют, тепло и порядок, а на работе — заслуженное уважение и стабильность. Пусть рядом будут верные люди, а неприятности обходят стороной.
-  </p>
+    <div class="signature">— твой сын Алексей</div>
 
-  <p class="message">
-    А по поводу твоего увлечения: с 2012 года ты в «Мире танков» — 82 тысячи боёв, 225 «Мастеров» и рекордные 8 420 урона за бой. Это солидный стаж! Желаю, чтобы и в игре, и в жизни всё складывалось удачно. Побольше тебе точных выстрелов и меньше рикошетов в повседневных делах!
-  </p>
-
-  <div class="signature">— твой сын Алексей</div>
-
-  <div class="stamp">
-    <span></span><span></span><span></span>
+    <div class="stamp">
+      <span></span><span></span><span></span>
+    </div>
   </div>
 </div>
 
 <script>
-  // Генератор искр
+  // Улучшенный генератор искр
   function createSpark() {
     const spark = document.createElement('div');
     spark.className = 'spark';
     
-    // Случайная позиция по X
+    // Позиция по X
     spark.style.left = Math.random() * 100 + 'vw';
-    // Случайная скорость падения
-    spark.style.animationDuration = (Math.random() * 3 + 2) + 's';
-    // Случайная задержка
-    spark.style.animationDelay = Math.random() * 5 + 's';
-    // Случайный размер
-    const size = Math.random() * 3 + 1;
+    
+    // Размер искры (от 2 до 5 пикселей)
+    const size = Math.random() * 3 + 2;
     spark.style.width = size + 'px';
     spark.style.height = size + 'px';
     
+    // Скорость падения (от 2 до 5 секунд)
+    const duration = Math.random() * 3 + 2;
+    spark.style.animationDuration = duration + 's';
+    
+    // Задержка перед началом
+    spark.style.animationDelay = Math.random() * 2 + 's';
+    
+    // Случайный цвет (жёлтый или красный)
+    if (Math.random() > 0.5) {
+      spark.style.background = '#ffd700';
+      spark.style.boxShadow = '0 0 10px #ffd700, 0 0 20px #ff3c3c';
+    } else {
+      spark.style.background = '#ff3c3c';
+      spark.style.boxShadow = '0 0 10px #ff3c3c, 0 0 20px #ffd700';
+    }
+
     document.body.appendChild(spark);
 
-    // Удаляем искру после завершения анимации, чтобы не засорять DOM
+    // Удаляем после завершения анимации
     setTimeout(() => {
       spark.remove();
-    }, 8000);
+    }, (duration + 2) * 1000);
   }
 
-  // Создаем искры периодически
-  setInterval(createSpark, 300);
-  // Создаем первые искры сразу
-  for(let i = 0; i < 15; i++) {
-    setTimeout(createSpark, Math.random() * 2000);
+  // Запускаем создание искр
+  setInterval(createSpark, 200); // Новая искра каждые 200 мс
+  for(let i = 0; i < 20; i++) {
+    setTimeout(createSpark, Math.random() * 1000); // Стартовый залп
   }
 </script>
 
