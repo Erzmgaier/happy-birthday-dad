@@ -1,1 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения, папа!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #6a3093 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  .card {
+    max-width: 700px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: fadeIn 1.5s ease;
+    position: relative;
+    z-index: 2;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+    font-size: 2.4em;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ffd700, #ff8c00, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shine 3s linear infinite;
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+  .name {
+    font-size: 1.6em;
+    font-weight: 600;
+    color: #ffd700;
+    margin: 15px 0 25px;
+    letter-spacing: 1px;
+  }
+  .age {
+    font-size: 5em;
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 10px 0;
+    text-shadow: 0 0 40px rgba(255,215,0,0.5);
+  }
+  .date {
+    font-size: 1.1em;
+    opacity: 0.85;
+    margin-bottom: 30px;
+  }
+  p.message {
+    font-size: 1.15em;
+    line-height: 1.8;
+    margin: 20px 0;
+    opacity: 0.95;
+  }
+  .signature {
+    margin-top: 30px;
+    font-style: italic;
+    font-size: 1.1em;
+    color: #ffd700;
+  }
+  .heart {
+    font-size: 2em;
+    margin: 20px 0 0;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+  /* Конфетти */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    z-index: 1;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
 
+<div class="card">
+  <h1>С Днём Рождения!</h1>
+  <div class="name">Корешков Денис Алексеевич</div>
+  <div class="age">46</div>
+  <div class="date">6 декабря</div>
+
+  <p class="message">
+    Дорогой папа! 🎂<br><br>
+    Поздравляю тебя с днём рождения! Спасибо за всё, чему ты меня научил,
+    за поддержку, за пример настоящего мужчины и отца.
+    Желаю крепкого здоровья, удачи во всех делах, мира и добра в семье.
+    Пусть каждый день приносит что-то хорошее!
+  </p>
+
+  <p class="message">
+    Ты — лучший папа на свете. Горжусь тобой!
+  </p>
+
+  <div class="signature">— с любовью, твой сын Алексей</div>
+  <div class="heart">❤️</div>
+</div>
+
+<script>
+  // Конфетти
+  const colors = ['#ffd700', '#ff8c00', '#ff2d55', '#00d2ff', '#7aff00', '#ff6ec7'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (3 + Math.random() * 4) + 's';
+    c.style.animationDelay = Math.random() * 5 + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    document.body.appendChild(c);
+  }
+</script>
+
+</body>
+</html>
