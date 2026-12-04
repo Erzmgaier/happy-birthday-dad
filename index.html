@@ -6,76 +6,196 @@
 <title>С Днём Рождения</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   body {
     min-height: 100vh;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
-    color: #f0f0f0;
+    font-family: 'Segoe UI', 'Arial Narrow', sans-serif;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(80,90,60,0.25), transparent 60%),
+      radial-gradient(circle at 80% 80%, rgba(40,50,40,0.35), transparent 60%),
+      linear-gradient(135deg, #1a1d18 0%, #2b2f26 50%, #14160f 100%);
+    color: #d8d8cc;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
+    overflow-x: hidden;
+    position: relative;
   }
+
+  /* Тонкая сетка "радар" на фоне */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(180,160,90,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180,160,90,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   .card {
-    max-width: 700px;
-    background: rgba(255,255,255,0.06);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 20px;
-    padding: 50px 40px;
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    width: 100%;
+    background: 
+      linear-gradient(180deg, rgba(40,45,35,0.95), rgba(20,22,16,0.95));
+    border: 2px solid #8a7a45;
+    border-radius: 6px;
+    padding: 45px 40px 35px;
     text-align: center;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-    animation: fadeIn 1.2s ease;
+    box-shadow: 
+      0 0 0 1px rgba(180,160,90,0.2),
+      0 20px 50px rgba(0,0,0,0.7),
+      inset 0 0 60px rgba(0,0,0,0.4);
+    animation: fadeIn 1s ease;
   }
+
+  /* Уголки рамки */
+  .card::before,
+  .card::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #c8a94a;
+  }
+  .card::before {
+    top: -2px; left: -2px;
+    border-right: none; border-bottom: none;
+  }
+  .card::after {
+    bottom: -2px; right: -2px;
+    border-left: none; border-top: none;
+  }
+
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
   }
+
+  /* Заголовок */
   h1 {
-    font-size: 2.2em;
-    margin-bottom: 10px;
-    color: #e0c070;
+    font-size: 1.1em;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #c8a94a;
     font-weight: 600;
+    margin-bottom: 8px;
+    text-shadow: 0 0 12px rgba(200,169,74,0.4);
   }
+
+  .divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c8a94a, transparent);
+    margin: 14px auto 22px;
+  }
+
   .name {
-    font-size: 1.5em;
-    font-weight: 600;
-    color: #ffffff;
-    margin: 15px 0 25px;
-    letter-spacing: 0.5px;
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #f0ead6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
   }
-  .age {
-    font-size: 4em;
-    font-weight: 800;
+
+  /* Метка как на технике */
+  .badge {
+    display: inline-block;
+    background: linear-gradient(180deg, #5a5030, #3a3320);
+    border: 1px solid #8a7a45;
     color: #e0c070;
-    margin: 10px 0;
+    font-size: 0.85em;
+    letter-spacing: 3px;
+    padding: 5px 16px;
+    margin: 6px 0 22px;
+    text-transform: uppercase;
+    border-radius: 2px;
   }
-  .date { font-size: 1.1em; opacity: 0.7; margin-bottom: 30px; }
-  p.message { font-size: 1.1em; line-height: 1.8; margin: 18px 0; opacity: 0.9; text-align: left; }
-  .signature { margin-top: 30px; font-style: italic; font-size: 1.05em; color: #e0c070; }
+
+  .age {
+    font-size: 4.2em;
+    font-weight: 900;
+    color: #e0c070;
+    line-height: 1;
+    margin: 8px 0 2px;
+    text-shadow: 
+      0 0 20px rgba(224,192,112,0.35),
+      0 2px 0 #5a5030;
+    letter-spacing: 2px;
+  }
+
+  .date {
+    font-size: 1em;
+    letter-spacing: 4px;
+    color: #9a9068;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  /* Текстовый блок */
+  .message {
+    font-size: 1.05em;
+    line-height: 1.75;
+    margin: 16px 0;
+    color: #d8d8cc;
+    text-align: left;
+    padding-left: 14px;
+    border-left: 3px solid #5a5030;
+  }
+
+  .message strong { color: #e0c070; font-weight: 600; }
+
+  .signature {
+    margin-top: 30px;
+    font-size: 1em;
+    letter-spacing: 2px;
+    color: #c8a94a;
+    text-transform: uppercase;
+  }
+
+  /* Линия "штамп" внизу */
+  .stamp {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .stamp span {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: #8a7a45;
+    transform: rotate(45deg);
+  }
 </style>
 </head>
 <body>
 
 <div class="card">
   <h1>С Днём Рождения</h1>
+  <div class="divider"></div>
+
   <div class="name">Корешков Денис Алексеевич</div>
+  <div class="badge">6 декабря</div>
+
   <div class="age">46</div>
-  <div class="date">6 декабря</div>
+  <div class="date">лет на службе и дома</div>
 
   <p class="message">
-    Отец, поздравляю тебя с днём рождения. Спасибо за всё, что ты для меня сделал и продолжаешь делать — за поддержку, за советы, за пример.
-    Ты всегда был для меня опорой, и я это очень ценю.
+    <strong>Отец</strong>, поздравляю тебя с днём рождения. Спасибо за всё, что ты для меня сделал и продолжаешь делать — за поддержку, за советы, за пример. Ты всегда был для меня опорой, и я это очень ценю.
   </p>
 
   <p class="message">
-    Желаю тебе крепкого здоровья, спокойствия и хорошего настроения.
-    Пусть дома будет уют и порядок, а на работе — уважение и стабильность.
+    Желаю тебе крепкого здоровья, спокойствия и хорошего настроения. Пусть дома будет уют и порядок, а на работе — уважение и стабильность.
   </p>
 
   <p class="message">
-    И отдельно по твоей части: пусть мясо всегда получается сочным, колбаса — вкусной, а на кухне всё спорится.
-    Пусть будет время и на любимые рецепты, и на нормальный отдых за столом с семьёй.
+    И отдельно по твоей части: пусть мясо всегда получается сочным, колбаса — вкусной, а на кухне всё спорится. Пусть будет время и на любимые рецепты, и на нормальный отдых за столом с семьёй.
   </p>
 
   <p class="message">
@@ -83,6 +203,10 @@
   </p>
 
   <div class="signature">— твой сын Алексей</div>
+
+  <div class="stamp">
+    <span></span><span></span><span></span>
+  </div>
 </div>
 
 </body>
