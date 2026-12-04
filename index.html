@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>С Днём Рождения</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -12,96 +12,173 @@
     min-height: 100vh;
     font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
     background: 
-      radial-gradient(circle at 50% 0%, #3b1d5c 0%, transparent 60%),
-      linear-gradient(160deg, #1a0b2e 0%, #140824 50%, #0a0412 100%);
-    color: #e0d8e8;
+      radial-gradient(circle at 50% 0%, #2d1644 0%, transparent 70%),
+      linear-gradient(160deg, #10051c 0%, #0a0312 100%);
+    color: #d0c8e0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 80px 15px 40px;
+    padding: 80px 20px 40px;
     overflow-x: hidden;
     position: relative;
   }
 
-  /* Верхняя панель с трубами */
+  /* Сетка */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255, 60, 60, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 60, 60, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Трубы сверху */
   .ceiling {
     position: fixed;
     top: 0; left: 0;
     width: 100%;
-    height: 50px;
-    background: linear-gradient(180deg, #11051a 0%, #2a1035 100%);
-    border-bottom: 2px solid #5a2a6a;
+    height: 40px;
+    background: #150922;
+    border-bottom: 1px solid #5a2a6a;
     z-index: 20;
     display: flex;
     justify-content: space-around;
     align-items: flex-end;
     padding-bottom: 5px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.9);
   }
 
   .pipe {
-    width: 20px; height: 35px;
-    background: linear-gradient(90deg, #1a0b2e, #3b1d5c, #1a0b2e);
-    border: 1px solid #5a2a6a;
+    width: 15px; height: 30px;
+    background: #1c0b30;
+    border: 1px solid #3b1d5c;
     border-bottom: none;
-    border-radius: 4px 4px 0 0;
+    border-radius: 3px 3px 0 0;
     position: relative;
   }
 
   .pipe::after {
     content: "";
     position: absolute;
-    bottom: -3px; left: 50%;
+    bottom: -2px; left: 50%;
     transform: translateX(-50%);
-    width: 10px; height: 4px;
+    width: 8px; height: 4px;
     background: #ff3c3c;
     border-radius: 50%;
-    box-shadow: 0 0 10px #ff3c3c;
+    box-shadow: 0 0 12px #ff3c3c, 0 0 25px #ffd700;
   }
 
-  /* Сетка на фоне */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: 
-      linear-gradient(rgba(255, 215, 0, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Единая карточка */
-  .card {
+  /* Основной контейнер */
+  .wrapper {
     position: relative;
     z-index: 10;
-    max-width: 750px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
     width: 100%;
-    background: linear-gradient(180deg, rgba(35, 20, 55, 0.98), rgba(20, 10, 35, 0.98));
-    border: 1px solid #ffd700;
+  }
+
+  /* Блок статистики по бокам */
+  .stats-col {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 260px;
+  }
+
+  .stat-box {
+    background: rgba(25, 12, 40, 0.8);
+    border: 1px solid rgba(255, 215, 0, 0.15);
     border-radius: 8px;
-    padding: 45px 40px 35px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  /* Уголки */
+  .stat-box::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 12px; height: 12px;
+    border-top: 2px solid #ff3c3c;
+    border-left: 2px solid #ff3c3c;
+  }
+  .stat-box::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 12px; height: 12px;
+    border-bottom: 2px solid #ff3c3c;
+    border-right: 2px solid #ff3c3c;
+  }
+
+  .stat-box h3 {
+    color: #ffd700;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    padding-bottom: 10px;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    text-transform: uppercase;
+    color: #a090b0;
+  }
+
+  .stat-row:last-child { border-bottom: none; }
+
+  .stat-row span:last-child {
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+  }
+
+  /* Главная карточка */
+  .card {
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(40, 20, 60, 0.95), rgba(15, 5, 25, 0.98));
+    border: 1px solid #ffd700;
+    border-radius: 10px;
+    padding: 50px 45px;
     text-align: center;
     box-shadow: 
-      0 0 0 1px rgba(255, 60, 60, 0.2),
+      0 0 50px rgba(255, 60, 60, 0.1),
       0 30px 80px rgba(0,0,0,0.9),
-      inset 0 0 80px rgba(0,0,0,0.6);
+      inset 0 0 60px rgba(0,0,0,0.8);
     animation: fadeIn 1s ease;
   }
 
   .card::before, .card::after {
     content: "";
     position: absolute;
-    width: 25px; height: 25px;
+    width: 30px; height: 30px;
     border: 2px solid #ff3c3c;
     box-shadow: 0 0 10px rgba(255, 60, 60, 0.4);
   }
-  .card::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
-  .card::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+  .card::before { top: -2px; left: -2px; border-right: none; border-bottom: none; border-radius: 10px 0 0 0; }
+  .card::after { bottom: -2px; right: -2px; border-left: none; border-top: none; border-radius: 0 0 10px 0; }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -111,14 +188,14 @@
     text-transform: uppercase;
     color: #ff3c3c;
     font-weight: 700;
-    margin-bottom: 8px;
-    text-shadow: 0 0 15px rgba(255, 60, 60, 0.5);
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(255, 60, 60, 0.6);
   }
 
   .divider {
-    width: 100px; height: 1px;
+    width: 120px; height: 1px;
     background: linear-gradient(90deg, transparent, #ffd700, transparent);
-    margin: 15px auto 20px;
+    margin: 15px auto 25px;
     position: relative;
   }
   .divider::after {
@@ -126,18 +203,19 @@
     position: absolute;
     top: -3px; left: 50%;
     transform: translateX(-50%) rotate(45deg);
-    width: 6px; height: 6px;
+    width: 8px; height: 8px;
     background: #ffd700;
-    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
   }
 
   .name {
-    font-size: 1.5em;
+    font-size: 1.6em;
     font-weight: 900;
     color: #ffffff;
     letter-spacing: 1px;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
+    line-height: 1.3;
   }
 
   .badge {
@@ -147,163 +225,58 @@
     color: #ffd700;
     font-size: 0.75em;
     letter-spacing: 4px;
-    padding: 6px 18px;
-    margin: 5px 0 25px;
+    padding: 6px 20px;
+    margin-bottom: 25px;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .age {
-    font-size: 5em;
+    font-size: 6em;
     font-weight: 900;
     background: linear-gradient(180deg, #ffffff 0%, #ffd700 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     line-height: 1;
-    margin: 10px 0 0;
-    letter-spacing: 3px;
-    filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.5));
-    animation: pulse-glow 2s infinite alternate;
+    margin: 15px 0 5px;
+    filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.4));
+    animation: pulse 2s infinite alternate;
   }
 
-  @keyframes pulse-glow {
-    0% { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.3)); }
-    100% { filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.7)); }
+  @keyframes pulse {
+    0% { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.2)); }
+    100% { filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.6)); }
   }
 
   .date {
-    font-size: 0.85em;
-    letter-spacing: 5px;
+    font-size: 0.9em;
+    letter-spacing: 6px;
     color: #b8a0d0;
     text-transform: uppercase;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
     font-weight: 600;
   }
 
-  /* Внутренняя сетка для статистики */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 30px;
-  }
-
-  .bg-table {
-    background: rgba(20, 10, 30, 0.7);
-    border: 1px solid rgba(255, 215, 0, 0.2);
-    border-radius: 6px;
-    padding: 12px 15px;
-    position: relative;
-    text-align: left;
-    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
-  }
-
-  /* Уголки у таблиц */
-  .bg-table::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 10px; height: 10px;
-    border-top: 2px solid #ff3c3c;
-    border-left: 2px solid #ff3c3c;
-  }
-
-  .bg-table-title {
-    color: #ffd700;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    text-align: center;
-    font-weight: 700;
-    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
-    padding-bottom: 5px;
-  }
-
-  .bg-row {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px dashed rgba(255, 215, 0, 0.1);
-    padding: 5px 0;
-    font-family: 'Courier New', monospace;
-    font-size: 0.8rem;
-    color: #a090b0;
-    text-transform: uppercase;
-  }
-
-  .bg-row:last-child { border-bottom: none; }
-
-  .bg-row span:last-child {
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  /* Текстовые блоки */
   .message {
     font-size: 1.05em;
-    line-height: 1.7;
-    margin: 15px 0;
+    line-height: 1.8;
+    margin: 20px 0;
     color: #d0c8e0;
     text-align: left;
-    padding-left: 15px;
+    padding-left: 20px;
     border-left: 3px solid #ff3c3c;
+    font-weight: 400;
   }
 
   .message strong { color: #ffd700; font-weight: 700; }
 
   .signature {
-    margin-top: 25px;
-    font-size: 0.9em;
-    letter-spacing: 2px;
+    margin-top: 40px;
+    font-size: 0.95em;
+    letter-spacing: 3px;
     color: #ffd700;
     text-transform: uppercase;
-    font-weight: 600;
-  }
-
-  /* Полоса прогресса внутри карточки */
-  .progress-wrapper {
-    margin-top: 30px;
-    border-top: 1px solid rgba(255, 215, 0, 0.2);
-    padding-top: 20px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-
-  .progress-label {
-    color: #c0b0d0;
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .progress-track {
-    flex-grow: 1;
-    height: 6px;
-    background: #0a0412;
-    border-radius: 3px;
-    overflow: hidden;
-    border: 1px solid #3b1d5c;
-  }
-
-  .progress-fill {
-    height: 100%; width: 100%;
-    background: linear-gradient(90deg, #ff3c3c, #ffd700);
-    box-shadow: 0 0 10px rgba(255, 60, 60, 0.5);
-    animation: fill-bar 2s ease-out forwards;
-  }
-
-  @keyframes fill-bar {
-    from { width: 0; }
-    to { width: 100%; }
-  }
-
-  .progress-value {
-    color: #ffd700;
-    font-weight: 800;
-    font-size: 0.85rem;
+    font-weight: 700;
   }
 
   /* Искры */
@@ -311,10 +284,9 @@
     position: fixed;
     background: #ffd700;
     border-radius: 50%;
-    box-shadow: 0 0 8px #ffd700;
     pointer-events: none;
     z-index: 5;
-    top: 50px;
+    top: 40px;
     animation: fall linear forwards;
   }
 
@@ -324,80 +296,79 @@
     100% { transform: translateY(100vh) translateX(20px); opacity: 0; }
   }
 
-  /* Адаптив для мобилок */
+  /* Адаптив */
+  @media (max-width: 1100px) {
+    .wrapper { flex-direction: column; gap: 30px; }
+    .stats-col { width: 100%; max-width: 500px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .stat-box { flex: 1; min-width: 240px; }
+  }
+
   @media (max-width: 600px) {
-    .card { padding: 30px 15px; }
-    .name { font-size: 1.2em; }
-    .age { font-size: 4em; }
-    .stats-grid { grid-template-columns: 1fr; } /* Таблицы встают друг под другом */
-    .progress-wrapper { flex-direction: column; gap: 8px; align-items: flex-start; }
-    .progress-track { width: 100%; }
-    .progress-value { align-self: flex-end; }
+    .card { padding: 35px 20px; }
+    .name { font-size: 1.3em; }
+    .age { font-size: 5em; }
+    .stats-col { flex-direction: column; }
   }
 </style>
 </head>
 <body>
 
-<!-- Верхняя панель с трубами -->
 <div class="ceiling">
   <div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div>
   <div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div>
 </div>
 
-<div class="card">
-  <h1>С Днём Рождения</h1>
-  <div class="divider"></div>
-
-  <div class="name">Корешков Денис Алексеевич</div>
-  <div class="badge">6 декабря</div>
-
-  <div class="age">49</div>
-  <div class="date">лет</div>
-
-  <!-- Статистика внутри карточки -->
-  <div class="stats-grid">
-    <div class="bg-table">
-      <div class="bg-table-title">Мир танков</div>
-      <div class="bg-row"><span>Дата рег.</span><span>10.05.2012</span></div>
-      <div class="bg-row"><span>Боёв</span><span>82 557</span></div>
-      <div class="bg-row"><span>Побед</span><span>52,26%</span></div>
-      <div class="bg-row"><span>Рейтинг</span><span>7 354</span></div>
-    </div>
-
-    <div class="bg-table">
-      <div class="bg-table-title">Мир кораблей</div>
-      <div class="bg-row"><span>Дата рег.</span><span>15.12.2015</span></div>
-      <div class="bg-row"><span>Боёв</span><span>8 502</span></div>
-      <div class="bg-row"><span>Побед</span><span>50,73%</span></div>
-      <div class="bg-row"><span>Ср. урон</span><span>39 452</span></div>
+<div class="wrapper">
+  <!-- Левая колонка -->
+  <div class="stats-col">
+    <div class="stat-box">
+      <h3>Мир танков</h3>
+      <div class="stat-row"><span>Регистрация</span><span>10.05.2012</span></div>
+      <div class="stat-row"><span>Боёв</span><span>82 557</span></div>
+      <div class="stat-row"><span>Побед</span><span>52,26%</span></div>
+      <div class="stat-row"><span>Рейтинг</span><span>7 354</span></div>
     </div>
   </div>
 
-  <p class="message">
-    <strong>Отец</strong>, поздравляю тебя с днём рождения. Спасибо за советы и за всё, чему ты меня научил. Ценю это.
-  </p>
+  <!-- Центральная карточка -->
+  <div class="card">
+    <h1>С Днём Рождения</h1>
+    <div class="divider"></div>
 
-  <p class="message">
-    Раньше, пока я учился в школе, у нас бывало по-разному. Но сейчас, когда всё это позади, я вижу: стало спокойнее, и это здорово. Время всё расставило по местам.
-  </p>
+    <div class="name">Корешков<br>Денис Алексеевич</div>
+    <div class="badge">6 декабря</div>
 
-  <p class="message">
-    Желаю тебе богатырского здоровья, душевного равновесия и отличного настроения каждый день. Пусть дома всегда будет уют, тепло и порядок, а на работе — заслуженное уважение и стабильность. Пусть рядом будут верные люди, а неприятности обходят стороной.
-  </p>
+    <div class="age">49</div>
+    <div class="date">лет</div>
 
-  <p class="message">
-    А по поводу твоих увлечений: ты в «Мире танков» с 2012 года (82 тысячи боёв и 225 «Мастеров»), а в «Мир кораблей» — с 2015-го (8,5 тысяч боёв). Это солидный долгий стаж! Желаю, чтобы и на виртуальных полях, и в реальной жизни всё складывалось удачно. Побольше тебе точных выстрелов, меньше рикошетов в повседневных делах и всегда семь футов под килем!
-  </p>
+    <p class="message">
+      <strong>Отец</strong>, поздравляю тебя с днём рождения. Спасибо за советы и за всё, чему ты меня научил. Ценю это.
+    </p>
 
-  <div class="signature">— твой сын Алексей</div>
+    <p class="message">
+      Раньше, пока я учился в школе, у нас бывало по-разному. Но сейчас, когда всё это позади, я вижу: стало спокойнее, и это здорово. Время всё расставило по местам.
+    </p>
 
-  <!-- Полоса прогресса (теперь аккуратно внизу карточки) -->
-  <div class="progress-wrapper">
-    <div class="progress-label">Уровень энергии</div>
-    <div class="progress-track">
-      <div class="progress-fill"></div>
+    <p class="message">
+      Желаю тебе богатырского здоровья, душевного равновесия и отличного настроения каждый день. Пусть дома всегда будет уют, тепло и порядок, а на работе — заслуженное уважение и стабильность. Пусть рядом будут верные люди, а неприятности обходят стороной.
+    </p>
+
+    <p class="message">
+      А по поводу твоих увлечений: ты в «Мире танков» с 2012 года (82 тысячи боёв и 225 «Мастеров»), а в «Мир кораблей» — с 2015-го (8,5 тысяч боёв). Это солидный стаж! Желаю, чтобы и на виртуальных полях, и в реальной жизни всё складывалось удачно. Побольше тебе точных выстрелов, меньше рикошетов в повседневных делах и всегда семь футов под килем!
+    </p>
+
+    <div class="signature">— твой сын Алексей</div>
+  </div>
+
+  <!-- Правая колонка -->
+  <div class="stats-col">
+    <div class="stat-box">
+      <h3>Мир кораблей</h3>
+      <div class="stat-row"><span>Регистрация</span><span>15.12.2015</span></div>
+      <div class="stat-row"><span>Боёв</span><span>8 502</span></div>
+      <div class="stat-row"><span>Побед</span><span>50,73%</span></div>
+      <div class="stat-row"><span>Ср. урон</span><span>39 452</span></div>
     </div>
-    <div class="progress-value">100%</div>
   </div>
 </div>
 
@@ -415,14 +386,13 @@
     
     const duration = Math.random() * 2 + 1.5;
     spark.style.animationDuration = duration + 's';
-    spark.style.animationDelay = '0s';
     
     if (Math.random() > 0.5) {
       spark.style.background = '#ffd700';
-      spark.style.boxShadow = '0 0 10px #ffd700, 0 0 20px #ff3c3c';
+      spark.style.boxShadow = '0 0 8px #ffd700, 0 0 15px #ffd700';
     } else {
       spark.style.background = '#ff3c3c';
-      spark.style.boxShadow = '0 0 10px #ff3c3c, 0 0 20px #ffd700';
+      spark.style.boxShadow = '0 0 8px #ff3c3c, 0 0 15px #ff3c3c';
     }
 
     document.body.appendChild(spark);
@@ -432,10 +402,7 @@
     }, (duration + 0.5) * 1000);
   }
 
-  setInterval(createSpark, 150);
-  for(let i = 0; i < 20; i++) {
-    setTimeout(createSpark, Math.random() * 1000);
-  }
+  setInterval(createSpark, 200);
 </script>
 
 </body>
