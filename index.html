@@ -23,7 +23,7 @@
     position: relative;
   }
 
-  /* Сетка на фоне (как тактический экран) */
+  /* Тактическая сетка на фоне */
   body::before {
     content: "";
     position: fixed;
@@ -36,34 +36,39 @@
     z-index: 0;
   }
 
-  /* Фоновая статистика (прикольный водяной знак) */
-  .bg-stats {
+  /* Фоновая таблица статистики */
+  .bg-table {
     position: fixed;
-    inset: 0;
-    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 1000px;
     z-index: 0;
-    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.15; /* Делаем её полупрозрачной, чтобы не мешала */
     font-family: 'Courier New', monospace;
-    color: rgba(120, 180, 220, 0.08); /* Холодный голубой */
-    font-size: 1.2rem;
-    line-height: 2;
-    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
   }
-  
-  .bg-stats span {
-    position: absolute;
-    white-space: nowrap;
-    font-weight: 700;
+
+  .bg-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed rgba(122, 184, 230, 0.4);
+    padding-bottom: 5px;
+    font-size: 1.2rem;
+    color: #7ab8e6;
+    text-transform: uppercase;
     letter-spacing: 2px;
   }
 
-  .stat-1 { top: 10%; left: 5%; transform: rotate(-5deg); }
-  .stat-2 { top: 15%; right: 8%; transform: rotate(3deg); }
-  .stat-3 { bottom: 15%; left: 10%; transform: rotate(2deg); }
-  .stat-4 { bottom: 10%; right: 5%; transform: rotate(-4deg); }
-  .stat-5 { top: 45%; left: 2%; transform: rotate(-90deg); font-size: 0.9rem; }
-  .stat-6 { top: 40%; right: 3%; transform: rotate(90deg); font-size: 0.9rem; }
-  
+  .bg-row span:last-child {
+    font-weight: bold;
+    color: #ffffff;
+  }
+
   .card {
     position: relative;
     z-index: 2;
@@ -76,7 +81,7 @@
     text-align: center;
     box-shadow: 
       0 0 0 1px rgba(120,180,220,0.1),
-      0 25px 60px rgba(0,0,0,0.8),
+      0 30px 80px rgba(0,0,0,0.9), /* Усилил тень, чтобы отделить от фона */
       inset 0 0 80px rgba(0,0,0,0.6);
     animation: fadeIn 1s ease;
   }
@@ -152,7 +157,6 @@
   .age {
     font-size: 4.5em;
     font-weight: 900;
-    /* Холодный стальной градиент для цифры */
     background: linear-gradient(180deg, #ffffff 0%, #7ab8e6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -206,8 +210,8 @@
 
   /* Адаптив */
   @media (max-width: 768px) {
-    .bg-stats { font-size: 0.9rem; opacity: 0.5; }
-    .stat-5, .stat-6 { display: none; }
+    .bg-table { opacity: 0.1; }
+    .bg-row { font-size: 0.8rem; }
     .card { padding: 30px 20px; }
     .name { font-size: 1.3em; }
     .age { font-size: 3.5em; }
@@ -216,14 +220,16 @@
 </head>
 <body>
 
-<!-- Фоновая статистика -->
-<div class="bg-stats">
-  <span class="stat-1">С 2012 ГОДА В ИГРЕ</span>
-  <span class="stat-2">82 557 БОЁВ</span>
-  <span class="stat-3">52.26% ПОБЕД</span>
-  <span class="stat-4">225 МАСТЕРОВ</span>
-  <span class="stat-5">РЕКОРД: 8 420 УРОНА</span>
-  <span class="stat-6">10 ФРАГОВ ЗА БОЙ</span>
+<!-- Фоновая таблица успехов в танках -->
+<div class="bg-table">
+  <div class="bg-row"><span>Дата регистрации</span><span>10.05.2012</span></div>
+  <div class="bg-row"><span>Всего боёв</span><span>82 557</span></div>
+  <div class="bg-row"><span>Процент побед</span><span>52,26%</span></div>
+  <div class="bg-row"><span>Знаки «Мастер»</span><span>225</span></div>
+  <div class="bg-row"><span>Рекорд урона</span><span>8 420</span></div>
+  <div class="bg-row"><span>Максимум фрагов</span><span>10</span></div>
+  <div class="bg-row"><span>Личный рейтинг</span><span>7 354</span></div>
+  <div class="bg-row"><span>Средний урон</span><span>1 225</span></div>
 </div>
 
 <div class="card">
@@ -237,7 +243,7 @@
   <div class="date">лет</div>
 
   <p class="message">
-    <strong>Отец</strong>, поздравляю тебя с днём рождения. Спасибо за советы, за пример и за всё, чему ты меня научил. Ценю это.
+    <strong>Отец</strong>, поздравляю тебя с днём рождения. Спасибо за советы и за всё, чему ты меня научил. Ценю это.
   </p>
 
   <p class="message">
