@@ -34,7 +34,7 @@
     z-index: 0;
   }
 
-  /* Контейнер для фоновой статистики (две таблицы по бокам) */
+  /* Контейнер для фоновой статистики */
   .bg-stats-container {
     position: fixed;
     top: 50%;
@@ -50,17 +50,18 @@
   }
 
   .bg-table {
-    width: 280px;
-    background: rgba(15, 22, 30, 0.6);
-    border: 1px solid rgba(122, 184, 230, 0.2);
+    width: 300px;
+    background: rgba(15, 22, 30, 0.7);
+    border: 1px solid rgba(122, 184, 230, 0.25);
     border-radius: 4px;
     padding: 20px;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   }
 
   .bg-table-title {
     color: #7ab8e6;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 15px;
@@ -73,7 +74,7 @@
     display: flex;
     justify-content: space-between;
     border-bottom: 1px dashed rgba(122, 184, 230, 0.15);
-    padding: 8px 0;
+    padding: 10px 0;
     font-family: 'Courier New', monospace;
     font-size: 0.95rem;
     color: #a0b8cc;
@@ -84,7 +85,7 @@
   .bg-row span:last-child {
     font-weight: bold;
     color: #ffffff;
-    text-shadow: 0 0 5px rgba(255,255,255,0.2);
+    text-shadow: 0 0 5px rgba(255,255,255,0.3);
   }
 
   /* Карточка */
@@ -225,31 +226,31 @@
   }
 
   /* Адаптив */
-  @media (max-width: 1100px) {
-    .bg-stats-container { display: none; } /* На планшетах и мобилках убираем фон, чтобы не мешало */
+  @media (max-width: 1150px) {
+    .bg-stats-container { display: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- Фоновая статистика (по бокам) -->
+<!-- Фоновая статистика -->
 <div class="bg-stats-container">
-  <!-- Левая таблица -->
   <div class="bg-table">
     <div class="bg-table-title">Общая статистика</div>
     <div class="bg-row"><span>Дата рег.</span><span>10.05.2012</span></div>
     <div class="bg-row"><span>Боёв</span><span>82 557</span></div>
     <div class="bg-row"><span>Побед</span><span>52,26%</span></div>
     <div class="bg-row"><span>Рейтинг</span><span>7 354</span></div>
+    <div class="bg-row"><span>Выживаемость</span><span>30,88%</span></div>
   </div>
 
-  <!-- Правая таблица -->
   <div class="bg-table">
     <div class="bg-table-title">Рекорды</div>
     <div class="bg-row"><span>Мастеров</span><span>225</span></div>
     <div class="bg-row"><span>Урон</span><span>8 420</span></div>
     <div class="bg-row"><span>Фрагов</span><span>10</span></div>
     <div class="bg-row"><span>Опыт</span><span>2 877</span></div>
+    <div class="bg-row"><span>Танков</span><span>521</span></div>
   </div>
 </div>
 
@@ -260,7 +261,7 @@
   <div class="name">Корешков Денис Алексеевич</div>
   <div class="badge">6 декабря</div>
 
-  <div class="age">46</div>
+  <div class="age">49</div>
   <div class="date">лет</div>
 
   <p class="message">
