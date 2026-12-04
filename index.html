@@ -3,143 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>С Днём Рождения, папа!</title>
+<title>С Днём Рождения</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     min-height: 100vh;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #6a3093 100%);
-    color: #fff;
+    background: linear-gradient(135deg, #2b2b2b 0%, #1a1a1a 100%);
+    color: #f0f0f0;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    overflow-x: hidden;
   }
   .card {
     max-width: 700px;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 24px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
     padding: 50px 40px;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-    animation: fadeIn 1.5s ease;
-    position: relative;
-    z-index: 2;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    animation: fadeIn 1.2s ease;
   }
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(30px); }
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
   h1 {
-    font-size: 2.4em;
+    font-size: 2.2em;
     margin-bottom: 10px;
-    background: linear-gradient(90deg, #ffd700, #ff8c00, #ffd700);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-size: 200% auto;
-    animation: shine 3s linear infinite;
-  }
-  @keyframes shine {
-    to { background-position: 200% center; }
+    color: #e0c070;
+    font-weight: 600;
   }
   .name {
-    font-size: 1.6em;
+    font-size: 1.5em;
     font-weight: 600;
-    color: #ffd700;
+    color: #ffffff;
     margin: 15px 0 25px;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
   }
   .age {
-    font-size: 5em;
-    font-weight: 900;
-    background: linear-gradient(180deg, #fff, #ffd700);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 4em;
+    font-weight: 800;
+    color: #e0c070;
     margin: 10px 0;
-    text-shadow: 0 0 40px rgba(255,215,0,0.5);
   }
-  .date {
-    font-size: 1.1em;
-    opacity: 0.85;
-    margin-bottom: 30px;
-  }
-  p.message {
-    font-size: 1.15em;
-    line-height: 1.8;
-    margin: 20px 0;
-    opacity: 0.95;
-  }
-  .signature {
-    margin-top: 30px;
-    font-style: italic;
-    font-size: 1.1em;
-    color: #ffd700;
-  }
-  .heart {
-    font-size: 2em;
-    margin: 20px 0 0;
-    animation: pulse 1.5s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.25); }
-  }
-  /* Конфетти */
-  .confetti {
-    position: fixed;
-    width: 10px;
-    height: 10px;
-    top: -20px;
-    z-index: 1;
-    animation: fall linear infinite;
-  }
-  @keyframes fall {
-    to { transform: translateY(105vh) rotate(720deg); }
-  }
+  .date { font-size: 1.1em; opacity: 0.7; margin-bottom: 30px; }
+  p.message { font-size: 1.1em; line-height: 1.8; margin: 18px 0; opacity: 0.9; text-align: left; }
+  .signature { margin-top: 30px; font-style: italic; font-size: 1.05em; color: #e0c070; }
 </style>
 </head>
 <body>
 
 <div class="card">
-  <h1>С Днём Рождения!</h1>
+  <h1>С Днём Рождения</h1>
   <div class="name">Корешков Денис Алексеевич</div>
   <div class="age">46</div>
   <div class="date">6 декабря</div>
 
   <p class="message">
-    Дорогой папа! 🎂<br><br>
-    Поздравляю тебя с днём рождения! Спасибо за всё, чему ты меня научил,
-    за поддержку, за пример настоящего мужчины и отца.
-    Желаю крепкого здоровья, удачи во всех делах, мира и добра в семье.
-    Пусть каждый день приносит что-то хорошее!
+    Отец, поздравляю тебя с днём рождения. Спасибо за всё, что ты для меня сделал и продолжаешь делать — за поддержку, за советы, за пример.
+    Ты всегда был для меня опорой, и я это очень ценю.
   </p>
 
   <p class="message">
-    Ты — лучший папа на свете. Горжусь тобой!
+    Желаю тебе крепкого здоровья, спокойствия и хорошего настроения.
+    Пусть дома будет уют и порядок, а на работе — уважение и стабильность.
   </p>
 
-  <div class="signature">— с любовью, твой сын Алексей</div>
-  <div class="heart">❤️</div>
-</div>
+  <p class="message">
+    И отдельно по твоей части: пусть мясо всегда получается сочным, колбаса — вкусной, а на кухне всё спорится.
+    Пусть будет время и на любимые рецепты, и на нормальный отдых за столом с семьёй.
+  </p>
 
-<script>
-  // Конфетти
-  const colors = ['#ffd700', '#ff8c00', '#ff2d55', '#00d2ff', '#7aff00', '#ff6ec7'];
-  for (let i = 0; i < 60; i++) {
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.style.left = Math.random() * 100 + 'vw';
-    c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    c.style.animationDuration = (3 + Math.random() * 4) + 's';
-    c.style.animationDelay = Math.random() * 5 + 's';
-    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
-    document.body.appendChild(c);
-  }
-</script>
+  <p class="message">
+    Спасибо, что ты рядом. Горжусь тобой.
+  </p>
+
+  <div class="signature">— твой сын Алексей</div>
+</div>
 
 </body>
 </html>
