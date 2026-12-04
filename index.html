@@ -18,13 +18,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 80px 20px 40px;
+    padding: 60px 20px 30px;
     overflow-x: hidden;
     position: relative;
   }
 
-  /* Сетка */
+  /* Сетка на фоне */
   body::before {
     content: "";
     position: fixed;
@@ -37,7 +36,23 @@
     z-index: 0;
   }
 
-  /* Трубы сверху */
+  /* Огромный водяной знак на фоне */
+  body::after {
+    content: "VENOM516";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15vw;
+    font-weight: 900;
+    color: rgba(255, 215, 0, 0.02);
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: 20px;
+  }
+
+  /* Верхняя панель с трубами */
   .ceiling {
     position: fixed;
     top: 0; left: 0;
@@ -78,9 +93,9 @@
     position: relative;
     z-index: 10;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    gap: 40px;
+    gap: 30px;
     max-width: 1200px;
     width: 100%;
   }
@@ -89,21 +104,21 @@
   .stats-col {
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    width: 260px;
+    gap: 20px;
+    width: 250px;
+    flex-shrink: 0;
   }
 
   .stat-box {
-    background: rgba(25, 12, 40, 0.8);
+    background: rgba(25, 12, 40, 0.85);
     border: 1px solid rgba(255, 215, 0, 0.15);
     border-radius: 8px;
-    padding: 20px;
+    padding: 15px 20px;
     backdrop-filter: blur(10px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
     position: relative;
   }
 
-  /* Уголки */
   .stat-box::before {
     content: "";
     position: absolute;
@@ -127,15 +142,15 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     border-bottom: 1px solid rgba(255, 215, 0, 0.2);
-    padding-bottom: 10px;
+    padding-bottom: 8px;
   }
 
   .stat-row {
     display: flex;
     justify-content: space-between;
-    padding: 8px 0;
+    padding: 6px 0;
     font-size: 0.85rem;
     border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
     text-transform: uppercase;
@@ -157,12 +172,12 @@
     width: 100%;
     background: linear-gradient(180deg, rgba(40, 20, 60, 0.95), rgba(15, 5, 25, 0.98));
     border: 1px solid #ffd700;
-    border-radius: 10px;
-    padding: 50px 45px;
+    border-radius: 8px;
+    padding: 40px;
     text-align: center;
     box-shadow: 
       0 0 50px rgba(255, 60, 60, 0.1),
-      0 30px 80px rgba(0,0,0,0.9),
+      0 20px 60px rgba(0,0,0,0.9),
       inset 0 0 60px rgba(0,0,0,0.8);
     animation: fadeIn 1s ease;
   }
@@ -170,32 +185,32 @@
   .card::before, .card::after {
     content: "";
     position: absolute;
-    width: 30px; height: 30px;
+    width: 25px; height: 25px;
     border: 2px solid #ff3c3c;
     box-shadow: 0 0 10px rgba(255, 60, 60, 0.4);
   }
-  .card::before { top: -2px; left: -2px; border-right: none; border-bottom: none; border-radius: 10px 0 0 0; }
-  .card::after { bottom: -2px; right: -2px; border-left: none; border-top: none; border-radius: 0 0 10px 0; }
+  .card::before { top: -2px; left: -2px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+  .card::after { bottom: -2px; right: -2px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   h1 {
-    font-size: 1rem;
-    letter-spacing: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 6px;
     text-transform: uppercase;
     color: #ff3c3c;
     font-weight: 700;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     text-shadow: 0 0 15px rgba(255, 60, 60, 0.6);
   }
 
   .divider {
-    width: 120px; height: 1px;
+    width: 100px; height: 1px;
     background: linear-gradient(90deg, transparent, #ffd700, transparent);
-    margin: 15px auto 25px;
+    margin: 12px auto 20px;
     position: relative;
   }
   .divider::after {
@@ -203,19 +218,19 @@
     position: absolute;
     top: -3px; left: 50%;
     transform: translateX(-50%) rotate(45deg);
-    width: 8px; height: 8px;
+    width: 6px; height: 6px;
     background: #ffd700;
     box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
   }
 
   .name {
-    font-size: 1.6em;
+    font-size: 1.4em;
     font-weight: 900;
     color: #ffffff;
     letter-spacing: 1px;
     text-transform: uppercase;
-    margin-bottom: 15px;
-    line-height: 1.3;
+    margin-bottom: 12px;
+    line-height: 1.2;
   }
 
   .badge {
@@ -224,21 +239,21 @@
     border: 1px solid #ff3c3c;
     color: #ffd700;
     font-size: 0.75em;
-    letter-spacing: 4px;
-    padding: 6px 20px;
-    margin-bottom: 25px;
+    letter-spacing: 3px;
+    padding: 5px 15px;
+    margin-bottom: 20px;
     text-transform: uppercase;
     font-weight: 700;
   }
 
   .age {
-    font-size: 6em;
+    font-size: 5em;
     font-weight: 900;
     background: linear-gradient(180deg, #ffffff 0%, #ffd700 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     line-height: 1;
-    margin: 15px 0 5px;
+    margin: 10px 0 5px;
     filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.4));
     animation: pulse 2s infinite alternate;
   }
@@ -249,34 +264,75 @@
   }
 
   .date {
-    font-size: 0.9em;
-    letter-spacing: 6px;
+    font-size: 0.85em;
+    letter-spacing: 5px;
     color: #b8a0d0;
     text-transform: uppercase;
-    margin-bottom: 35px;
+    margin-bottom: 25px;
     font-weight: 600;
   }
 
   .message {
     font-size: 1.05em;
-    line-height: 1.8;
-    margin: 20px 0;
+    line-height: 1.7;
+    margin: 15px 0;
     color: #d0c8e0;
     text-align: left;
-    padding-left: 20px;
+    padding-left: 18px;
     border-left: 3px solid #ff3c3c;
-    font-weight: 400;
   }
 
   .message strong { color: #ffd700; font-weight: 700; }
 
   .signature {
-    margin-top: 40px;
-    font-size: 0.95em;
-    letter-spacing: 3px;
+    margin-top: 25px;
+    font-size: 0.9em;
+    letter-spacing: 2px;
     color: #ffd700;
     text-transform: uppercase;
     font-weight: 700;
+  }
+
+  /* Новая нижняя панель (Боевой статус) */
+  .footer-log {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 30px;
+    background: rgba(15, 8, 25, 0.9);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: 'Courier New', monospace;
+  }
+
+  .log-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .log-title {
+    color: #7ab8e6;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .log-value {
+    color: #ffd700;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
   }
 
   /* Искры */
@@ -298,16 +354,18 @@
 
   /* Адаптив */
   @media (max-width: 1100px) {
-    .wrapper { flex-direction: column; gap: 30px; }
-    .stats-col { width: 100%; max-width: 500px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
-    .stat-box { flex: 1; min-width: 240px; }
+    .wrapper { flex-direction: column; align-items: center; gap: 20px; }
+    .stats-col { width: 100%; max-width: 600px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .stat-box { flex: 1; min-width: 220px; }
   }
 
   @media (max-width: 600px) {
-    .card { padding: 35px 20px; }
-    .name { font-size: 1.3em; }
-    .age { font-size: 5em; }
+    body { padding-top: 40px; }
+    .card { padding: 30px 20px; }
+    .name { font-size: 1.2em; }
+    .age { font-size: 4em; }
     .stats-col { flex-direction: column; }
+    .footer-log { flex-direction: column; gap: 15px; }
   }
 </style>
 </head>
@@ -369,6 +427,26 @@
       <div class="stat-row"><span>Побед</span><span>50,73%</span></div>
       <div class="stat-row"><span>Ср. урон</span><span>39 452</span></div>
     </div>
+  </div>
+</div>
+
+<!-- Новая нижняя панель (Боевой статус) -->
+<div class="footer-log">
+  <div class="log-item">
+    <div class="log-title">Боёв в Танках</div>
+    <div class="log-value">82 557</div>
+  </div>
+  <div class="log-item">
+    <div class="log-title">Знаков «Мастер»</div>
+    <div class="log-value">225</div>
+  </div>
+  <div class="log-item">
+    <div class="log-title">Суммарный флот</div>
+    <div class="log-value">8 502</div>
+  </div>
+  <div class="log-item">
+    <div class="log-title">Макс. урон</div>
+    <div class="log-value">8 420</div>
   </div>
 </div>
 
