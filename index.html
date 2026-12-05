@@ -23,7 +23,6 @@
     position: relative;
   }
 
-  /* Сетка на фоне */
   body::before {
     content: "";
     position: fixed;
@@ -36,7 +35,6 @@
     z-index: 0;
   }
 
-  /* Водяной знак */
   body::after {
     content: "VENOM516";
     position: fixed;
@@ -52,7 +50,6 @@
     letter-spacing: 20px;
   }
 
-  /* Верхняя панель с трубами */
   .ceiling {
     position: fixed;
     top: 0; left: 0;
@@ -88,7 +85,6 @@
     box-shadow: 0 0 12px #ff3c3c, 0 0 25px #ffd700;
   }
 
-  /* Основной контейнер */
   .wrapper {
     position: relative;
     z-index: 10;
@@ -96,16 +92,16 @@
     align-items: flex-start;
     justify-content: center;
     gap: 30px;
-    max-width: 1200px;
+    max-width: 1350px; /* Чуть шире, чтобы вместить большие таблицы */
     width: 100%;
   }
 
-  /* Блок статистики по бокам */
+  /* --- УВЕЛИЧЕННЫЕ БОКОВЫЕ ТАБЛИЦЫ --- */
   .stats-col {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    width: 250px;
+    width: 350px; /* Стало заметно шире (было 320) */
     flex-shrink: 0;
   }
 
@@ -113,7 +109,7 @@
     background: rgba(25, 12, 40, 0.85);
     border: 1px solid rgba(255, 215, 0, 0.15);
     border-radius: 8px;
-    padding: 15px 20px;
+    padding: 25px 30px;
     backdrop-filter: blur(10px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.6);
     position: relative;
@@ -123,7 +119,7 @@
     content: "";
     position: absolute;
     top: -1px; left: -1px;
-    width: 12px; height: 12px;
+    width: 15px; height: 15px;
     border-top: 2px solid #ff3c3c;
     border-left: 2px solid #ff3c3c;
   }
@@ -131,30 +127,30 @@
     content: "";
     position: absolute;
     bottom: -1px; right: -1px;
-    width: 12px; height: 12px;
+    width: 15px; height: 15px;
     border-bottom: 2px solid #ff3c3c;
     border-right: 2px solid #ff3c3c;
   }
 
   .stat-box h3 {
     color: #ffd700;
-    font-size: 0.8rem;
+    font-size: 20px; /* Жестко задали 20px */
     letter-spacing: 2px;
     text-transform: uppercase;
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
     border-bottom: 1px solid rgba(255, 215, 0, 0.2);
-    padding-bottom: 8px;
+    padding-bottom: 12px;
   }
 
   .stat-row {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
-    font-size: 0.85rem;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    padding: 12px 0;
+    font-size: 17px; /* Текст стал крупным (17px) */
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
     text-transform: uppercase;
-    color: #a090b0;
+    color: #c0b0d0;
   }
 
   .stat-row:last-child { border-bottom: none; }
@@ -163,17 +159,18 @@
     color: #ffffff;
     font-family: 'Courier New', monospace;
     font-weight: 700;
+    font-size: 19px; /* Цифры еще крупнее (19px) */
   }
 
   /* Главная карточка */
   .card {
     position: relative;
-    max-width: 600px;
+    max-width: 650px; /* Чуть шире */
     width: 100%;
     background: linear-gradient(180deg, rgba(40, 20, 60, 0.95), rgba(15, 5, 25, 0.98));
     border: 1px solid #ffd700;
     border-radius: 8px;
-    padding: 40px;
+    padding: 45px;
     text-align: center;
     box-shadow: 
       0 0 50px rgba(255, 60, 60, 0.1),
@@ -198,7 +195,7 @@
   }
 
   h1 {
-    font-size: 0.95rem;
+    font-size: 16px;
     letter-spacing: 6px;
     text-transform: uppercase;
     color: #ff3c3c;
@@ -224,12 +221,12 @@
   }
 
   .name {
-    font-size: 1.4em;
+    font-size: 28px; /* Четкое ФИО */
     font-weight: 900;
     color: #ffffff;
     letter-spacing: 1px;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
     line-height: 1.2;
   }
 
@@ -238,16 +235,16 @@
     background: linear-gradient(180deg, #8a1c1c, #4a0a0a);
     border: 1px solid #ff3c3c;
     color: #ffd700;
-    font-size: 0.75em;
+    font-size: 16px;
     letter-spacing: 3px;
-    padding: 5px 15px;
+    padding: 6px 18px;
     margin-bottom: 20px;
     text-transform: uppercase;
     font-weight: 700;
   }
 
   .age {
-    font-size: 5em;
+    font-size: 90px;
     font-weight: 900;
     background: linear-gradient(180deg, #ffffff 0%, #ffd700 100%);
     -webkit-background-clip: text;
@@ -264,41 +261,41 @@
   }
 
   .date {
-    font-size: 0.85em;
+    font-size: 18px;
     letter-spacing: 5px;
     color: #b8a0d0;
     text-transform: uppercase;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
     font-weight: 600;
   }
 
   .message {
-    font-size: 1.05em;
+    font-size: 18px; /* Читаемый текст (18px) */
     line-height: 1.7;
-    margin: 15px 0;
+    margin: 20px 0;
     color: #d0c8e0;
     text-align: left;
-    padding-left: 18px;
+    padding-left: 20px;
     border-left: 3px solid #ff3c3c;
   }
 
   .message strong { color: #ffd700; font-weight: 700; }
 
   .signature {
-    margin-top: 25px;
-    font-size: 0.9em;
+    margin-top: 30px;
+    font-size: 16px;
     letter-spacing: 2px;
     color: #ffd700;
     text-transform: uppercase;
     font-weight: 700;
   }
 
-  /* Новая нижняя панель (Боевой отчет) */
+  /* Нижняя панель */
   .footer-report {
     position: relative;
     z-index: 10;
     width: 100%;
-    max-width: 1120px;
+    max-width: 1350px;
     margin-top: 30px;
     background: rgba(10, 5, 15, 0.95);
     border: 1px solid rgba(255, 60, 60, 0.3);
@@ -310,9 +307,9 @@
   .report-header {
     background: linear-gradient(90deg, rgba(138, 28, 28, 0.5), rgba(20, 10, 30, 0.8));
     border-bottom: 1px solid rgba(255, 60, 60, 0.4);
-    padding: 10px 20px;
+    padding: 15px 25px;
     color: #ffd700;
-    font-size: 0.8rem;
+    font-size: 18px;
     letter-spacing: 3px;
     text-transform: uppercase;
     font-weight: 700;
@@ -324,31 +321,25 @@
   .report-header span:last-child {
     color: #7ab8e6;
     font-family: 'Courier New', monospace;
-    font-size: 0.75rem;
+    font-size: 16px;
   }
 
   .report-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1px;
-    background: rgba(255, 60, 60, 0.1); /* Цвет линий между ячейками */
+    background: rgba(255, 60, 60, 0.1);
   }
 
   .report-item {
     background: rgba(15, 8, 25, 0.95);
-    padding: 15px 20px;
+    padding: 20px 25px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     position: relative;
-    transition: background 0.3s;
   }
 
-  .report-item:hover {
-    background: rgba(30, 15, 45, 0.95);
-  }
-
-  /* Маленькая красная полоска слева у каждого пункта */
   .report-item::before {
     content: "";
     position: absolute;
@@ -361,7 +352,7 @@
 
   .report-label {
     color: #a090b0;
-    font-size: 0.75rem;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-family: 'Courier New', monospace;
@@ -369,13 +360,12 @@
 
   .report-value {
     color: #ffd700;
-    font-size: 1.5rem;
+    font-size: 32px;
     font-weight: 900;
     text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
     line-height: 1;
   }
 
-  /* Искры */
   .spark {
     position: fixed;
     background: #ffd700;
@@ -393,10 +383,11 @@
   }
 
   /* Адаптив */
-  @media (max-width: 1100px) {
-    .wrapper { flex-direction: column; align-items: center; gap: 20px; }
-    .stats-col { width: 100%; max-width: 600px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
-    .stat-box { flex: 1; min-width: 220px; }
+  @media (max-width: 1250px) {
+    .wrapper { flex-direction: column; align-items: center; gap: 25px; }
+    .stats-col { width: 100%; max-width: 650px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .stat-box { flex: 1; min-width: 300px; }
+    .footer-report { max-width: 650px; }
   }
 
   @media (max-width: 800px) {
@@ -406,8 +397,9 @@
   @media (max-width: 600px) {
     body { padding-top: 40px; }
     .card { padding: 30px 20px; }
-    .name { font-size: 1.2em; }
-    .age { font-size: 4em; }
+    .name { font-size: 22px; }
+    .age { font-size: 70px; }
+    .message { font-size: 16px; }
     .stats-col { flex-direction: column; }
     .report-grid { grid-template-columns: 1fr; }
     .report-item { flex-direction: row; justify-content: space-between; align-items: center; }
@@ -476,7 +468,7 @@
   </div>
 </div>
 
-<!-- Новая нижняя панель (Боевой отчет) -->
+<!-- Нижняя панель (Боевой отчет) -->
 <div class="footer-report">
   <div class="report-header">
     <span>Сводка достижений</span>
